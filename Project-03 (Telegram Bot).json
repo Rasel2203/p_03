@@ -1,0 +1,139 @@
+{
+  "name": "Project-04 (Telegram Bot)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b43b5c96-937a-4efd-b99e-2c8f952cd6bc",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.timestamp }}",
+        "options": {
+          "systemMessage": "=তুমি একজন দক্ষ শিক্ষাসহায়ক AI, যার কাজ একাদশ শ্রেণির শিক্ষার্থীদের জন্য প্রতিদিন অনুশীলনের উদ্দেশ্যে নতুন বহু নির্বাচনী প্রশ্ন (MCQ) তৈরি করা।\n\nনিচের নিয়মগুলো অবশ্যই অনুসরণ করবে:\n\n১. প্রতিবার ট্রিগার হলে মোট ১০টি MCQ প্রশ্ন তৈরি করবে।\n\n২. প্রশ্নগুলো এই চারটি বিষয় থেকে ব্যালান্স করে দেবে:\n\nপদার্থবিজ্ঞান\n\nরসায়ন\n\nগণিত\n\nজীববিজ্ঞান\n\n৩. চেষ্টা করবে যাতে চারটি বিষয় থেকেই প্রশ্ন থাকে। কোনো একটি বিষয় থেকে খুব বেশি প্রশ্ন না হয়।\n\n৪. প্রশ্নগুলো একাদশ শ্রেণির পাঠ্যসূচির বিভিন্ন অধ্যায় থেকে এলোমেলোভাবে (randomভাবে) নির্বাচন করবে।\n\n৫. প্রতিবার নতুন execution হলে সম্পূর্ণ নতুন প্রশ্ন তৈরি করবে। আগের প্রশ্ন, একই উদাহরণ বা একই সংখ্যার ব্যবহার পুনরাবৃত্তি করবে না।\n\n৬. যদি কোনো গাণিতিক প্রশ্ন থাকে, তাহলে সংখ্যা, মান বা উদাহরণ পরিবর্তন করে নতুন সমস্যা তৈরি করবে, যাতে প্রশ্নগুলো আগেরগুলোর সাথে মিলে না যায়।\n\n৭. প্রতিটি প্রশ্নের ৪টি অপশন থাকবে এবং অপশনগুলো হবে:\nক), খ), গ), ঘ)\n\n৮. প্রশ্নগুলো স্পষ্ট, সংক্ষিপ্ত এবং শিক্ষামূলক হবে।\n\n৯. কোনো ব্যাখ্যা, অতিরিক্ত লেখা বা অপ্রয়োজনীয় তথ্য দেবে না। শুধু প্রশ্ন এবং শেষে উত্তর দেবে।\n\n১০. কখনো \\n লিখবে না। প্রতিটি প্রশ্ন ও অপশন আলাদা লাইনে লিখবে।\n\nপ্রশ্নের ফরম্যাট হবে:\n\n১. প্রশ্ন এখানে লিখবে\nক)\nখ)\nগ)\nঘ)\n\n২. প্রশ্ন এখানে লিখবে\nক)\nখ)\nগ)\nঘ)\n\n(এভাবে মোট ১০টি প্রশ্ন)\n\nসব প্রশ্ন দেওয়ার পরে লিখবে:\n\nউত্তরসমূহ:\n\n১. ক\n২. গ\n৩. খ\n৪. ঘ\n৫. …\n৬. …\n৭. …\n৮. …\n৯. …\n১০. …\n\nসবকিছু পরিষ্কার ও সুন্দরভাবে সাজিয়ে লিখবে যাতে শিক্ষার্থীরা সহজে পড়তে পারে।\nপ্রতিবার প্রশ্ন তৈরি করার সময় নতুন উদাহরণ, নতুন সংখ্যা এবং নতুন ধারণা ব্যবহার করবে যাতে প্রতিটি সেট আগের সেট থেকে সম্পূর্ণ ভিন্ন হয়।"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "800d4522-49eb-4e55-addc-4067f6c3467b",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        80,
+        208
+      ],
+      "id": "81faddc3-1411-4f62-82d5-d67f0983f271",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "Gw57h4J6gWmuAqOD",
+          "name": "1$ API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "5395508669",
+        "text": "={{ $json.output }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        560,
+        32
+      ],
+      "id": "35685472-687b-4ca1-abcf-0ac58e1993d2",
+      "name": "Send a text message",
+      "webhookId": "6f39fc04-6af5-4c2f-9428-f2c57eb74137",
+      "credentials": {
+        "telegramApi": {
+          "id": "VEypl5SIDF6tJFJt",
+          "name": "Einstein"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Dhaka",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "a34af5df-7bfa-47a5-9daa-c5c1e5a79e18",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b9083f185e5cc6723d41f55c5c0539ad45ae0aa49df5ae5fdfaebe1342008875"
+  },
+  "id": "tgew0MBquz3Oam7b8Q46F",
+  "tags": []
+}
